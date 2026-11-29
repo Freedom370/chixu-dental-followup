@@ -1,0 +1,78 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">到店记录</text>
+        <text class="muted">每次服务后的项目、结算与注意事项，都会留在这里。</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取到店记录…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+    </view>
+
+    <block wx:else>
+        <view class="summary" wx:if="{{visits.length > 0}}">
+            <view>
+                <text class="summary-num">{{visits.length}}</text>
+                <text class="summary-label">次到店</text>
+            </view>
+            <view class="summary-right">
+                <text class="summary-label">累计消费</text>
+                <text class="summary-money">{{total_text}}</text>
+            </view>
+        </view>
+
+        <view class="empty" wx:if="{{visits.length === 0}}">
+            <text class="empty-title">还没有到店记录</text>
+            <text class="muted">完成第一次到店后，服务明细会同步到这里。</text>
+            <button class="btn-primary empty-btn" bindtap="goBooking">去预约</button>
+        </view>
+
+        <view class="card visit" wx:for="{{visits}}" wx:key="id">
+            <view class="row between">
+                <view>
+                    <text class="visit-date">{{item.date_text}}</text>
+                    <text class="visit-week">{{item.week}}</text>
+                </view>
+                <text class="tag {{item.settled ? 'tag-green' : 'tag-amber'}}">{{item.settled ? '已结算' : '待结算'}}</text>
+            </view>
+            <text class="visit-doctor">{{item.doctor_name}}</text>
+            <view class="visit-block" wx:if="{{item.diagnosis}}">
+                <text class="visit-label">备注</text>
+                <text class="visit-text">{{item.diagnosis}}</text>
+            </view>
+            <view class="visit-block" wx:if="{{item.complaint}}">
+                <text class="visit-label">需求说明</text>
+                <text class="visit-text">{{item.complaint}}</text>
+            </view>
+
+            <view class="row between visit-toggle" data-id="{{item.id}}" bindtap="toggle">
+                <text class="toggle-text">{{item.open ? '收起明细' : '查看明细（' + item.item_count + ' 项）'}}</text>
+                <text class="toggle-arrow">{{item.open ? '⌃' : '⌄'}}</text>
+            </view>
+
+            <block wx:if="{{item.open}}">
+                <view class="item-row" wx:for="{{item.items}}" wx:for-item="it" wx:key="id">
+                    <view class="flex1">
+                        <text class="item-name">{{it.name}}</text>
+                        <text class="item-meta">位置 {{it.tooth}} · ×{{it.quantity}}</text>
+                    </view>
+                    <text class="item-amount">{{it.amount_text}}</text>
+                </view>
+                <view class="divider"></view>
+                <view class="row between total-row">
+                    <text class="muted">本次合计</text>
+                    <text class="price">{{item.total_text}}</text>
+                </view>
+                <view class="row between total-row">
+                    <text class="muted">已支付</text>
+                    <text class="muted">{{item.paid_text}}</text>
+                </view>
+                <view class="guide" wx:if="{{item.guidance}}">
+                    <text class="guide-label">注意事项</text>
+                    <text class="guide-text">{{item.guidance}}</text>
+                </view>
+            </block>
+        </view>
+    </block>
+</view>

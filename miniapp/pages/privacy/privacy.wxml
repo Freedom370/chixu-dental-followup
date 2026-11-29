@@ -1,0 +1,45 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">隐私政策</text>
+        <text class="muted">更新日期：2026 年 11 月 24 日</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">一、我们收集哪些信息</text>
+        <text class="block-text">为了完成到店预约与记录，我们会收集你主动填写的信息：姓名、手机号、性别、出生日期，以及你自愿填写的服务备注（例如对某些材料有不良反应）。</text>
+        <text class="block-text">我们不会收集你的身份证号、银行卡号、通讯录、位置信息或相册内容。</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">二、这些信息用来做什么</text>
+        <text class="block-text">1. 确认预约：门店依据姓名与手机号核对预约、发送到店时间。</text>
+        <text class="block-text">2. 记录服务：到店后记录本次服务项目、费用与注意事项，便于你随时回看。</text>
+        <text class="block-text">3. 到店提醒与服务回访：在约定时间提醒你到店，或邀请你填写服务反馈。</text>
+        <text class="block-text">我们不会将上述信息用于广告推送、用户画像或任何与预约服务无关的用途。</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">三、信息如何保存</text>
+        <text class="block-text">信息保存在中华人民共和国境内的云数据库中，账号之间相互隔离：只有你本人和本门店已授权的工作人员可以查看你的档案、预约与到店记录。</text>
+        <text class="block-text">登录凭证仅用于识别你的账号，我们不会读取你的微信昵称、头像或好友关系。</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">四、我们不会做的事</text>
+        <text class="block-text">除法律法规要求或你本人授权外，我们不会向任何第三方提供、出售或公开你的个人信息；不会在小程序内投放广告；不会诱导你分享给好友或关注公众号。</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">五、你的权利</text>
+        <text class="block-text">你可以在「我的」页面查看和修改姓名、手机号、出生日期与备注；如需删除账号及全部记录，可联系门店，我们会在核实身份后 7 个工作日内处理。</text>
+    </view>
+
+    <view class="card block">
+        <text class="block-title">六、联系我们</text>
+        <text class="block-text">拾时记课程设计 · 静安门店 / 浦东门店</text>
+        <text class="block-text">电话：021-6288-3600</text>
+        <text class="block-text">如对本政策有疑问，可通过上述电话与我们联系。</text>
+    </view>
+
+    <view class="privacy-foot">拾时记课程设计 · 仅用于到店预约与记录管理</view>
+</view>

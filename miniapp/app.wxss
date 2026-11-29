@@ -1,0 +1,304 @@
+page {
+    min-height: 100%;
+    background: #f5f8f6;
+    color: #1c2b28;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 28rpx;
+    line-height: 1.6;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view {
+    box-sizing: border-box;
+}
+
+button {
+    border-radius: 999rpx;
+    font-weight: 600;
+}
+
+button::after {
+    border: none;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 22rpx 28rpx 160rpx;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 28rpx;
+    padding: 28rpx;
+    box-shadow: 0 8rpx 26rpx rgba(28, 43, 40, 0.05);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+}
+
+.between {
+    justify-content: space-between;
+}
+
+.center {
+    justify-content: center;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.flex1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.muted {
+    color: #7e918c;
+    font-size: 24rpx;
+}
+
+.tiny {
+    font-size: 22rpx;
+}
+
+.strong {
+    font-weight: 700;
+}
+
+.price {
+    color: #145a52;
+    font-weight: 700;
+    font-size: 30rpx;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 38rpx 4rpx 18rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+}
+
+.link {
+    color: #1f8a7a;
+    font-size: 24rpx;
+}
+
+.btn-primary {
+    height: 88rpx;
+    line-height: 88rpx;
+    background: #1f8a7a;
+    color: #ffffff;
+    font-size: 29rpx;
+    letter-spacing: 1rpx;
+}
+
+.btn-ghost {
+    height: 84rpx;
+    line-height: 84rpx;
+    background: #e8f3ef;
+    color: #1f7a6c;
+    font-size: 27rpx;
+}
+
+.btn-sm {
+    height: 60rpx;
+    line-height: 60rpx;
+    padding: 0 26rpx;
+    font-size: 24rpx;
+    border-radius: 999rpx;
+}
+
+.btn-disabled {
+    background: #cfdad7 !important;
+    color: #ffffff !important;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5rpx 16rpx;
+    border-radius: 999rpx;
+    font-size: 21rpx;
+    line-height: 1.5;
+}
+
+.tag-green {
+    background: #e4f2ec;
+    color: #1a6f5f;
+}
+
+.tag-amber {
+    background: #fbf1e2;
+    color: #9a5d14;
+}
+
+.tag-red {
+    background: #fbe9e7;
+    color: #a8423c;
+}
+
+.tag-blue {
+    background: #e8eff8;
+    color: #2b5c8f;
+}
+
+.tag-grey {
+    background: #eef1f0;
+    color: #6f807b;
+}
+
+.divider {
+    height: 1rpx;
+    background: #edf2ef;
+    margin: 24rpx 0;
+}
+
+.avatar {
+    width: 86rpx;
+    height: 86rpx;
+    border-radius: 50%;
+    background: #145a52;
+    color: #ffffff;
+    font-size: 34rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-soft {
+    background: #e4f2ec;
+    color: #1f7a6c;
+}
+
+.progress {
+    height: 14rpx;
+    background: #e9f0ed;
+    border-radius: 999rpx;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2aa391, #1f8a7a);
+    border-radius: 999rpx;
+}
+
+.field {
+    margin-top: 24rpx;
+}
+
+.field-label {
+    display: block;
+    font-size: 24rpx;
+    color: #7e918c;
+    margin-bottom: 10rpx;
+}
+
+.input {
+    height: 84rpx;
+    background: #f4f8f6;
+    border-radius: 18rpx;
+    padding: 0 24rpx;
+    font-size: 28rpx;
+    color: #1c2b28;
+}
+
+.textarea {
+    width: 100%;
+    min-height: 150rpx;
+    background: #f4f8f6;
+    border-radius: 18rpx;
+    padding: 20rpx 24rpx;
+    font-size: 27rpx;
+    color: #1c2b28;
+}
+
+.picker {
+    height: 84rpx;
+    line-height: 84rpx;
+    background: #f4f8f6;
+    border-radius: 18rpx;
+    padding: 0 24rpx;
+    font-size: 28rpx;
+}
+
+.empty {
+    padding: 76rpx 24rpx;
+    text-align: center;
+    color: #8a9a96;
+    font-size: 26rpx;
+}
+
+.empty-title {
+    display: block;
+    color: #5f736d;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+}
+
+.loading {
+    padding: 90rpx 24rpx;
+    text-align: center;
+    color: #8a9a96;
+    font-size: 26rpx;
+}
+
+.notice {
+    background: #f7f3ea;
+    color: #7b6240;
+    font-size: 23rpx;
+    line-height: 1.7;
+    border-radius: 18rpx;
+    padding: 18rpx 22rpx;
+}
+
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+    box-shadow: 0 -6rpx 24rpx rgba(28, 43, 40, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+    z-index: 20;
+}
+
+.hairline {
+    border-bottom: 1rpx solid #edf2ef;
+}
+
+/* 通用文字型操作按钮（回访页、接诊工作台共用） */
+.act {
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.act-ghost {
+    color: #7e918c;
+}
+
+.act-main {
+    color: #1f8a7a;
+}
+
+.act-danger {
+    color: #b24a44;
+}

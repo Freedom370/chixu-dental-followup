@@ -1,0 +1,120 @@
+.login-page {
+    min-height: 100vh;
+    padding: 120rpx 36rpx 60rpx;
+    background: linear-gradient(180deg, #eef6f2 0%, #f5f8f6 42%, #f5f8f6 100%);
+}
+
+.login-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.brand-mark {
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 30rpx;
+    background: #145a52;
+    color: #ffffff;
+    font-size: 52rpx;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10rpx 24rpx rgba(20, 90, 82, 0.22);
+}
+
+.brand-name {
+    margin-top: 26rpx;
+    font-size: 52rpx;
+    font-weight: 700;
+    letter-spacing: 4rpx;
+    color: #143d37;
+}
+
+.brand-sub {
+    margin-top: 8rpx;
+    font-size: 26rpx;
+    letter-spacing: 2rpx;
+    color: #6d847d;
+}
+
+.feature-row {
+    display: flex;
+    gap: 16rpx;
+    margin-top: 48rpx;
+}
+
+.feature {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 22rpx;
+    padding: 22rpx 18rpx;
+}
+
+.feature-num {
+    display: block;
+    font-size: 20rpx;
+    color: #8fb3a9;
+    letter-spacing: 2rpx;
+}
+
+.feature-title {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 25rpx;
+    font-weight: 700;
+    color: #1c3f38;
+}
+
+.feature-desc {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 20rpx;
+    line-height: 1.55;
+    color: #7e918c;
+}
+
+.panel-wrap {
+    margin-top: 42rpx;
+}
+
+.login-foot {
+    margin-top: 40rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+    font-size: 21rpx;
+    line-height: 1.7;
+    color: #93a6a1;
+    text-align: center;
+}
+
+.demo-entry {
+    margin-top: 28rpx;
+    padding: 26rpx 28rpx;
+    border-radius: 24rpx;
+    border: 2rpx dashed #cfdad7;
+    background: rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.demo-title {
+    display: block;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: #1f7a6c;
+}
+
+.demo-desc {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    line-height: 1.6;
+    color: #93a6a1;
+}
+
+.foot-link {
+    color: #1f7a6c;
+    font-weight: 600;
+}

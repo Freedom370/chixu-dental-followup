@@ -1,0 +1,38 @@
+<view class="login-page">
+    <view class="login-hero">
+        <view class="brand-mark">拾</view>
+        <text class="brand-name">拾时记课程设计</text>
+        <text class="brand-sub">服务有顺序，回访有人跟</text>
+    </view>
+
+    <view class="feature-row">
+        <view class="feature">
+            <text class="feature-num">01</text>
+            <text class="feature-title">预约不撞车</text>
+            <text class="feature-desc">顾问、时段与门店一次校验</text>
+        </view>
+        <view class="feature">
+            <text class="feature-num">02</text>
+            <text class="feature-title">进度看得见</text>
+            <text class="feature-desc">每一步目标与时间都清楚</text>
+        </view>
+        <view class="feature">
+            <text class="feature-num">03</text>
+            <text class="feature-title">到店有人跟</text>
+            <text class="feature-desc">任务到期提醒，反馈直达顾问</text>
+        </view>
+    </view>
+
+    <view class="panel-wrap" wx:if="{{!checking}}">
+        <login-panel bind:signedin="onSignedIn" />
+        <view class="demo-entry" bindtap="enterDemo">
+            <text class="demo-title">先体验，不登录</text>
+            <text class="demo-desc">用体验账号浏览完整功能与往来记录，随时可退出</text>
+        </view>
+    </view>
+
+    <view class="login-foot">
+        <text>登录即表示你已阅读并同意<text class="foot-link" bindtap="goPrivacy">《隐私政策》</text>，同意将服务相关资料用于本门店的预约与回访服务。</text>
+        <text>拾时记课程设计 · 静安门店 / 浦东门店</text>
+    </view>
+</view>

@@ -1,0 +1,176 @@
+.page-head {
+    padding: 8rpx 4rpx 20rpx;
+}
+
+.page-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    color: #163a34;
+    margin-bottom: 8rpx;
+}
+
+.follow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #145a52;
+    border-radius: 26rpx;
+    padding: 24rpx 30rpx;
+    margin-bottom: 24rpx;
+    color: #ffffff;
+}
+
+.follow-num {
+    font-size: 52rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.follow-label {
+    margin-left: 10rpx;
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.follow-hint {
+    max-width: 380rpx;
+    font-size: 21rpx;
+    line-height: 1.6;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.66);
+}
+
+.tabs {
+    display: flex;
+    background: #eaf1ee;
+    border-radius: 999rpx;
+    padding: 6rpx;
+    margin-bottom: 24rpx;
+}
+
+.tab {
+    flex: 1;
+    height: 64rpx;
+    line-height: 64rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    font-size: 23rpx;
+    color: #6f837d;
+}
+
+.tab-active {
+    background: #ffffff;
+    color: #145a52;
+    font-weight: 700;
+    box-shadow: 0 4rpx 12rpx rgba(28, 43, 40, 0.06);
+}
+
+.task {
+    margin-bottom: 20rpx;
+}
+
+.due {
+    font-size: 22rpx;
+    color: #a06a24;
+}
+
+.due-red {
+    color: #b24a44;
+}
+
+.task-title {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #1c3f38;
+}
+
+.task-guide {
+    display: block;
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #5f736d;
+}
+
+.task-foot {
+    margin-top: 18rpx;
+    padding-top: 16rpx;
+    border-top: 1rpx solid #edf2ef;
+}
+
+.task-actions {
+    gap: 24rpx;
+}
+
+.act {
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.act-main {
+    color: #1f8a7a;
+}
+
+.act-ghost {
+    color: #7e918c;
+}
+
+.feedback-box {
+    margin-top: 18rpx;
+    padding-top: 18rpx;
+    border-top: 1rpx solid #edf2ef;
+}
+
+.fb-ph {
+    color: #a8b7b2;
+}
+
+.fb-actions {
+    margin-top: 12rpx;
+}
+
+.feedback-done {
+    margin-top: 18rpx;
+    background: #f4f9f6;
+    border-radius: 18rpx;
+    padding: 18rpx 20rpx;
+}
+
+.feedback-label {
+    display: block;
+    font-size: 20rpx;
+    color: #8aa89f;
+    letter-spacing: 1rpx;
+}
+
+.feedback-text {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #33544c;
+}
+
+.feedback-hint {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #8a9a96;
+}
+
+.empty-btn {
+    margin-top: 28rpx;
+    width: 280rpx;
+}
+
+.retry {
+    margin-top: 20rpx;
+}
+
+.follow-note {
+    margin-top: 10rpx;
+}

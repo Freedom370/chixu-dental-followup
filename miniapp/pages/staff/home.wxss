@@ -1,0 +1,168 @@
+.staff {
+    padding-bottom: 40rpx;
+}
+
+.staff-head {
+    background: #123f38;
+    border-radius: 28rpx;
+    padding: 32rpx 30rpx 26rpx;
+    color: #eaf5f1;
+}
+
+.staff-kicker {
+    display: block;
+    font-size: 19rpx;
+    letter-spacing: 3rpx;
+    color: #6fb3a3;
+}
+
+.staff-title {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 40rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+}
+
+.staff-who {
+    text-align: right;
+}
+
+.staff-name {
+    display: block;
+    font-size: 26rpx;
+    color: #d8ece6;
+}
+
+.staff-role {
+    display: block;
+    margin-top: 2rpx;
+    font-size: 20rpx;
+    color: #7fb9ab;
+}
+
+.staff-stats {
+    display: flex;
+    margin-top: 26rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+
+.stat {
+    flex: 1;
+}
+
+.stat-num {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stat-amber {
+    color: #f0b46a;
+}
+
+.stat-label {
+    display: block;
+    margin-top: 2rpx;
+    font-size: 20rpx;
+    color: #8fbdb2;
+}
+
+.staff-empty {
+    background: #ffffff;
+    border-radius: 24rpx;
+    margin-top: 24rpx;
+}
+
+.retry {
+    margin-top: 20rpx;
+}
+
+.day {
+    margin-top: 26rpx;
+}
+
+.day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12rpx;
+    padding: 0 6rpx 12rpx;
+}
+
+.day-date {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #1c3f38;
+}
+
+.day-week {
+    font-size: 22rpx;
+    color: #7e918c;
+}
+
+.day-count {
+    margin-left: auto;
+    font-size: 21rpx;
+    color: #8a9a96;
+}
+
+.day-pending {
+    font-size: 21rpx;
+    color: #b07a2a;
+}
+
+.appt {
+    margin-bottom: 16rpx;
+}
+
+.appt-top {
+    align-items: center;
+}
+
+.appt-time {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #145a52;
+    margin-right: 16rpx;
+}
+
+.appt-patient {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1c3f38;
+}
+
+.appt-line {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 23rpx;
+    color: #5f736d;
+}
+
+.appt-note {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    line-height: 1.6;
+    color: #93a6a1;
+}
+
+.appt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12rpx;
+    margin-top: 16rpx;
+    padding-top: 14rpx;
+    border-top: 1rpx solid #eef3f0;
+}
+
+.staff-note {
+    margin-top: 10rpx;
+}
+
+.day-count-off {
+    color: #b0bcb8;
+}

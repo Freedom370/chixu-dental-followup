@@ -1,0 +1,139 @@
+<view class="page booking">
+    <view class="booking-head">
+        <text class="booking-title">选一个合适的时间</text>
+        <text class="booking-desc">提交后由接待确认门店与最终时段；同一顾问同一时段只会保留一个预约。</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取可预约项目…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:else>
+        <view class="section-head">
+            <text class="section-title">01 选择项目</text>
+            <text class="muted tiny">价格含基础检查</text>
+        </view>
+        <scroll-view class="hscroll" scroll-x="true" show-scrollbar="{{false}}">
+            <view class="hrow">
+                <view
+                    class="service-card {{selectedServiceId == item.id ? 'service-active' : ''}}"
+                    wx:for="{{services}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    bindtap="pickService"
+                >
+                    <text class="service-cat">{{item.category}}</text>
+                    <text class="service-name">{{item.name}}</text>
+                    <view class="service-foot">
+                        <text class="service-price">{{item.price_text}}</text>
+                        <text class="service-unit">/{{item.unit}}</text>
+                    </view>
+                    <text class="service-min">{{item.minutes}} 分钟</text>
+                </view>
+            </view>
+        </scroll-view>
+
+        <view class="section-head">
+            <text class="section-title">02 选择顾问</text>
+            <text class="muted tiny">按擅长方向选择</text>
+        </view>
+        <scroll-view class="hscroll" scroll-x="true" show-scrollbar="{{false}}">
+            <view class="hrow">
+                <view
+                    class="doctor-card {{selectedDoctorId == item.id ? 'doctor-active' : ''}}"
+                    wx:for="{{doctors}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    bindtap="pickDoctor"
+                >
+                    <view class="row">
+                        <view class="avatar avatar-soft doctor-avatar">{{item.initial}}</view>
+                        <view class="flex1 doctor-info">
+                            <text class="doctor-name">{{item.name}}</text>
+                            <text class="doctor-title">{{item.title}} · {{item.specialty}}</text>
+                        </view>
+                    </view>
+                    <text class="doctor-clinic">{{item.clinic}}</text>
+                    <text class="doctor-intro">{{item.intro}}</text>
+                </view>
+            </view>
+        </scroll-view>
+
+        <view class="section-head">
+            <text class="section-title">03 选择日期</text>
+            <text class="muted tiny">{{selectedDoctor.name}} 排班日</text>
+        </view>
+        <scroll-view class="hscroll" scroll-x="true" show-scrollbar="{{false}}">
+            <view class="hrow date-row">
+                <view
+                    class="date-chip {{selectedDate === item.iso ? 'date-active' : ''}} {{item.enabled ? '' : 'date-off'}}"
+                    wx:for="{{dates}}"
+                    wx:key="iso"
+                    data-iso="{{item.iso}}"
+                    bindtap="pickDate"
+                >
+                    <text class="date-week">{{item.week_text}}</text>
+                    <text class="date-day">{{item.day}}</text>
+                    <text class="date-month">{{item.month_text}}</text>
+                </view>
+            </view>
+        </scroll-view>
+
+        <view class="section-head">
+            <text class="section-title">04 选择时段</text>
+            <text class="muted tiny" wx:if="{{slotLeft > 0}}">还剩 {{slotLeft}} 个</text>
+            <text class="muted tiny" wx:elif="{{slots.length > 0}}">当天已约满</text>
+            <text class="muted tiny" wx:else>{{selectedDoctor.name || '顾问'}} 可约</text>
+        </view>
+        <view class="slot-grid">
+            <view
+                class="slot {{selectedTime === item.time ? 'slot-active' : ''}} {{item.taken ? 'slot-taken' : ''}}"
+                wx:for="{{slots}}"
+                wx:key="time"
+                data-time="{{item.time}}"
+                bindtap="pickTime"
+            >
+                <text>{{item.time}}</text>
+                <text class="slot-tag" wx:if="{{item.taken}}">已约满</text>
+            </view>
+        </view>
+        <view class="empty slot-empty" wx:if="{{slots.length === 0}}">这位顾问本周暂无可约时段</view>
+        <view class="empty slot-empty" wx:elif="{{slotLeft === 0}}">当天时段都约满了，换一天试试</view>
+
+        <view class="section-head">
+            <text class="section-title">补充说明</text>
+            <text class="muted tiny">选填</text>
+        </view>
+        <view class="card note-card">
+            <textarea
+                class="textarea"
+                placeholder="例如：希望尽早安排检查，周末有空"
+                placeholder-class="note-ph"
+                maxlength="120"
+                value="{{note}}"
+                bindinput="onNoteInput"
+            ></textarea>
+            <text class="note-count">{{note.length}}/120</text>
+        </view>
+
+        <view class="notice booking-notice">如需改期或取消，请在「我的预约」中操作；到店当天请提前 10 分钟到前台登记。</view>
+    </block>
+
+    <view class="bottom-bar">
+        <view class="flex1">
+            <text class="bar-label">已选</text>
+            <text class="bar-value" wx:if="{{selectedService && selectedDoctor}}">{{selectedDoctor.name}} · {{selectedService.name}}</text>
+            <text class="bar-value" wx:else>请选择项目与顾问</text>
+            <text class="bar-sub" wx:if="{{selectedDate && selectedTime}}">{{selectedDate}} {{selectedTime}}</text>
+        </view>
+        <button
+            class="btn-primary bar-btn"
+            loading="{{submitting}}"
+            disabled="{{submitting || !selectedTime}}"
+            bindtap="submit"
+        >提交预约</button>
+    </view>
+</view>

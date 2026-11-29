@@ -1,0 +1,75 @@
+<view class="page staff">
+    <view class="staff-head">
+        <view class="row between">
+            <view>
+                <text class="staff-kicker">FRONT DESK</text>
+                <text class="staff-title">门店工作台</text>
+            </view>
+            <view class="staff-who">
+                <text class="staff-name">{{staff.name}}</text>
+                <text class="staff-role">{{staff.role === 'doctor' ? '顾问' : '前台'}}</text>
+            </view>
+        </view>
+        <view class="staff-stats">
+            <view class="stat">
+                <text class="stat-num">{{stats.total}}</text>
+                <text class="stat-label">待到店总数</text>
+            </view>
+            <view class="stat">
+                <text class="stat-num stat-amber">{{stats.pending}}</text>
+                <text class="stat-label">待确认</text>
+            </view>
+            <view class="stat">
+                <text class="stat-num">{{stats.days}}</text>
+                <text class="stat-label">有约的日期</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取预约…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:else>
+        <view class="empty staff-empty" wx:if="{{groups.length === 0}}">
+            <text class="empty-title">从今天起没有预约</text>
+            <text class="muted">顾客在小程序提交预约后会出现在这里。</text>
+        </view>
+
+        <view class="day" wx:for="{{groups}}" wx:key="key">
+            <view class="day-head">
+                <text class="day-date">{{item.date_text}}</text>
+                <text class="day-week">{{item.week}}</text>
+                <text class="day-count" wx:if="{{item.count > 0}}">{{item.count}} 台</text>
+                <text class="day-count day-count-off" wx:else>已全部取消</text>
+                <text class="day-pending" wx:if="{{item.pending > 0}}">{{item.pending}} 待确认</text>
+            </view>
+
+            <view class="card appt" wx:for="{{item.items}}" wx:for-item="appt" wx:key="id">
+                <view class="row between appt-top">
+                    <view class="row">
+                        <text class="appt-time">{{appt.time}}</text>
+                        <text class="appt-patient">{{appt.patient}}</text>
+                    </view>
+                    <text class="tag {{appt.status_cls}}">{{appt.status_text}}</text>
+                </view>
+
+                <text class="appt-line">{{appt.service}} · {{appt.doctor}}</text>
+                <text class="appt-note" wx:if="{{appt.note}}">备注：{{appt.note}}</text>
+
+                <view class="appt-actions">
+                    <text class="act act-ghost" data-owner="{{appt.owner_id}}" data-name="{{appt.patient}}" bindtap="goPatient">查看顾客</text>
+                    <text class="act act-ghost" wx:if="{{appt.phone}}" data-phone="{{appt.phone}}" bindtap="callPatient">打电话</text>
+                    <text class="act act-main" wx:if="{{appt.can_confirm}}" data-id="{{appt.id}}" data-status="confirmed" bindtap="setStatus">确认预约</text>
+                    <text class="act act-main" wx:if="{{appt.can_finish}}" data-id="{{appt.id}}" data-status="completed" bindtap="setStatus">标记完成</text>
+                    <text class="act act-danger" wx:if="{{appt.can_cancel}}" data-id="{{appt.id}}" data-status="cancelled" bindtap="setStatus">取消</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="notice staff-note">工作台只显示从今天起的预约。状态变更会立刻同步到顾客端。</view>
+    </block>
+</view>

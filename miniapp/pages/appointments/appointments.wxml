@@ -1,0 +1,74 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">我的预约</text>
+        <text class="muted">提交后待接待确认；到店当天请提前 10 分钟到前台登记。</text>
+    </view>
+
+    <view class="tabs">
+        <view class="tab {{tab === 'upcoming' ? 'tab-active' : ''}}" data-tab="upcoming" bindtap="switchTab">
+            待到店 {{upcoming.length}}
+        </view>
+        <view class="tab {{tab === 'history' ? 'tab-active' : ''}}" data-tab="history" bindtap="switchTab">
+            历史记录 {{history.length}}
+        </view>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取预约…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:elif="{{tab === 'upcoming'}}">
+        <view class="empty" wx:if="{{upcoming.length === 0}}">
+            <text class="empty-title">暂无待到店预约</text>
+            <text class="muted">选一个时段，把下一步护理安排上。</text>
+            <button class="btn-primary empty-btn" bindtap="goBooking">去预约</button>
+        </view>
+        <view class="card appt" wx:for="{{upcoming}}" wx:key="id">
+            <view class="row between">
+                <view>
+                    <text class="appt-date">{{item.date_text}}</text>
+                    <text class="appt-week">{{item.week}} {{item.time}}</text>
+                </view>
+                <text class="tag {{item.status_cls}}">{{item.status_text}}</text>
+            </view>
+            <view class="divider"></view>
+            <view class="row between">
+                <text class="appt-doctor">{{item.doctor_name}}</text>
+                <text class="muted">{{item.service_name}}</text>
+            </view>
+            <text class="appt-note" wx:if="{{item.note}}">备注：{{item.note}}</text>
+            <button
+                class="btn-ghost btn-sm cancel"
+                wx:if="{{item.can_cancel}}"
+                data-id="{{item.id}}"
+                catchtap="cancel"
+            >取消预约</button>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="empty" wx:if="{{history.length === 0}}">
+            <text class="empty-title">还没有历史预约</text>
+            <text class="muted">完成的到店会在这里留档。</text>
+        </view>
+        <view class="card appt" wx:for="{{history}}" wx:key="id">
+            <view class="row between">
+                <view>
+                    <text class="appt-date">{{item.date_text}}</text>
+                    <text class="appt-week">{{item.week}} {{item.time}}</text>
+                </view>
+                <text class="tag {{item.status_cls}}">{{item.status_text}}</text>
+            </view>
+            <view class="divider"></view>
+            <view class="row between">
+                <text class="appt-doctor">{{item.doctor_name}}</text>
+                <text class="muted">{{item.service_name}}</text>
+            </view>
+        </view>
+    </block>
+
+    <view class="notice foot-note">如需临时改期，可先取消再重新预约，或直接致电门店 021-6288-3600。</view>
+</view>

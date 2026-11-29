@@ -1,0 +1,116 @@
+<view class="page home">
+    <view class="topbar" wx:if="{{hasProfile}}">
+        <view class="avatar">{{initial}}</view>
+        <view class="flex1">
+            <text class="hello">{{greeting}}，{{profile.name}}</text>
+            <text class="muted">会员卡 {{profile.patient_no}} · {{profile.allergy_reviewed ? '健康备注已核实' : '健康备注待核实'}}</text>
+        </view>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在加载你的档案…</view>
+
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">没能加载出来</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重新加载</button>
+    </view>
+
+    <block wx:elif="{{!hasProfile}}">
+        <view class="intro-card">
+            <text class="intro-kicker">WELCOME</text>
+            <text class="intro-title">先建立你的服务档案</text>
+            <text class="intro-desc">档案建立后，就能预约顾问、查看服务进度与到店记录，并在到店前收到提醒。</text>
+            <button class="btn-primary intro-btn" bindtap="goSetup">填写档案</button>
+            <button class="btn-ghost intro-btn" bindtap="seedDemo" loading="{{seeding}}" disabled="{{seeding}}">载入体验档案</button>
+            <text class="intro-note">体验档案会写入你的账号，包含一段完整的牙齿修补与冠部修复计划。</text>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="appt-card" wx:if="{{nextAppt}}" bindtap="goAppointments">
+            <view class="row between">
+                <text class="appt-kicker">下一次到店</text>
+                <text class="appt-status">{{nextAppt.status_text}}</text>
+            </view>
+            <view class="row appt-main">
+                <view class="flex1">
+                    <text class="appt-date">{{nextAppt.date_text}}</text>
+                    <text class="appt-week">{{nextAppt.week}} {{nextAppt.time}}</text>
+                </view>
+                <text class="appt-arrow">›</text>
+            </view>
+            <text class="appt-detail">{{nextAppt.doctor_name}} · {{nextAppt.service_name}}</text>
+        </view>
+
+        <view class="card appt-empty" wx:else bindtap="goBooking">
+            <text class="empty-title">还没有待到店的预约</text>
+            <text class="muted">选择顾问与时段，几分钟就能约好。</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">我的服务进度</text>
+            <text class="link" bindtap="goPlan">完整进度</text>
+        </view>
+        <view class="card plan-card" wx:if="{{plan.total > 0}}" bindtap="goPlan">
+            <view class="row between">
+                <text class="plan-title">{{profile.plan_title}}</text>
+                <text class="plan-percent">{{plan.percent}}%</text>
+            </view>
+            <view class="progress plan-progress">
+                <view class="progress-bar" style="width: {{plan.percent}}%"></view>
+            </view>
+            <view class="row between plan-meta">
+                <text class="muted">已完成 {{plan.done}} / {{plan.total}} 个阶段</text>
+                <text class="muted">目标：{{profile.plan_status === 'active' ? '进行中' : '已结束'}}</text>
+            </view>
+            <view class="stage-hint" wx:if="{{currentStage}}">
+                <text class="stage-hint-label">当前阶段</text>
+                <text class="stage-hint-title">{{currentStage.title}}</text>
+                <text class="stage-hint-date">{{currentStage.target_text}} · {{currentStage.tooth}}</text>
+            </view>
+        </view>
+        <view class="card appt-empty" wx:else bindtap="goBooking">
+            <text class="empty-title">还没有制定服务计划</text>
+            <text class="muted">首次到店后，分阶段计划会显示在这里。</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">常用</text>
+        </view>
+        <view class="quick-grid">
+            <view class="quick" bindtap="goBooking">
+                <text class="quick-title">在线预约</text>
+                <text class="quick-desc">选顾问与时段</text>
+            </view>
+            <view class="quick" bindtap="goVisits">
+                <text class="quick-title">到店记录</text>
+                <text class="quick-desc">护理与消费明细</text>
+            </view>
+            <view class="quick" bindtap="goFollowup">
+                <text class="quick-title">到店提醒</text>
+                <text class="quick-desc">提醒与反馈</text>
+            </view>
+            <view class="quick" bindtap="goProfile">
+                <text class="quick-title">我的档案</text>
+                <text class="quick-desc">健康备注与联系方式</text>
+            </view>
+        </view>
+
+        <block wx:if="{{task}}">
+            <view class="section-head">
+                <text class="section-title">回访提醒</text>
+                <text class="link" bindtap="goFollowup">全部 {{openTaskCount}} 项</text>
+            </view>
+            <view class="card task-card" bindtap="goFollowup">
+                <view class="row between">
+                    <text class="tag {{task.overdue ? 'tag-red' : 'tag-amber'}}">{{task.kind_text}}</text>
+                    <text class="tiny {{task.overdue ? 'due-red' : 'due-amber'}}">{{task.due_text}}</text>
+                </view>
+                <text class="task-title">{{task.title}}</text>
+                <text class="task-more">去填写反馈 ›</text>
+            </view>
+        </block>
+    </block>
+
+    <view class="clinic-foot">拾时记课程设计 · 静安门店 / 浦东门店</view>
+</view>

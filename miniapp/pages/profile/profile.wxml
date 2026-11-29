@@ -1,0 +1,174 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">我的</text>
+        <text class="muted">档案信息用于预约、服务记录与回访联系，请保持准确。</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取档案…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:else>
+        <view class="profile-hero" wx:if="{{profile}}">
+            <view class="avatar hero-avatar">{{initial}}</view>
+            <view class="flex1 hero-info">
+                <text class="hero-name">{{profile.name}}</text>
+                <text class="hero-no">会员卡 {{profile.patient_no}}</text>
+                <view class="hero-tags">
+                    <text class="tag {{profile.allergy_reviewed ? 'tag-green' : 'tag-amber'}}">
+                        {{profile.allergy_reviewed ? '健康备注已核实' : '健康备注待核实'}}
+                    </text>
+                </view>
+            </view>
+        </view>
+
+        <view class="intro-card" wx:else>
+            <text class="intro-kicker">PROFILE</text>
+            <text class="intro-title">还没有服务档案</text>
+            <text class="intro-desc">填写姓名与联系方式后即可预约。已在线下消费过的会员，可让接待把会员卡号补录到档案里。</text>
+        </view>
+
+        <view class="card staff-entry" wx:if="{{!loading}}" bindtap="staffEntry">
+            <view class="flex1">
+                <text class="staff-entry-title">{{staff ? '门店工作台' : '员工入口'}}</text>
+                <text class="staff-entry-desc">{{staff ? '查看今日预约、顾客档案与回访安排' : '输入门店邀请码，加入后可处理预约与回访'}}</text>
+            </view>
+            <text class="menu-arrow">›</text>
+        </view>
+
+        <block wx:if="{{!profile || editing}}">
+            <view class="section-head">
+                <text class="section-title">{{profile ? '修改档案' : '建立档案'}}</text>
+                <text class="muted tiny">姓名与电话为必填</text>
+            </view>
+            <view class="card form-card">
+                <view class="field">
+                    <text class="field-label">姓名</text>
+                    <input class="input" placeholder="与身份证一致" placeholder-class="ph" value="{{form.name}}" data-field="name" bindinput="onInput" />
+                </view>
+                <view class="field">
+                    <text class="field-label">联系电话</text>
+                    <input class="input" type="number" maxlength="11" placeholder="用于预约确认与回访" placeholder-class="ph" value="{{form.phone}}" data-field="phone" bindinput="onInput" />
+                </view>
+                <view class="field">
+                    <text class="field-label">出生日期</text>
+                    <picker mode="date" value="{{form.birth_date}}" start="1920-01-01" end="2026-12-31" bindchange="onBirthChange">
+                        <view class="picker">{{birthText}}</view>
+                    </picker>
+                </view>
+                <view class="field">
+                    <text class="field-label">性别</text>
+                    <picker mode="selector" range="{{sexes}}" value="{{sexIndex}}" bindchange="onSexChange">
+                        <view class="picker">{{form.sex}}</view>
+                    </picker>
+                </view>
+                <view class="field">
+                    <text class="field-label">健康备注</text>
+                    <textarea class="textarea" placeholder="如对某些药物或材料有不良反应；如无可留空" placeholder-class="ph" maxlength="120" value="{{form.allergies}}" data-field="allergies" bindinput="onInput"></textarea>
+                </view>
+                <view class="form-actions">
+                    <button class="btn-ghost form-btn" wx:if="{{profile}}" bindtap="cancelEdit">取消</button>
+                    <button class="btn-primary form-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="save">{{profile ? '保存修改' : '建立档案'}}</button>
+                </view>
+                <text class="form-note">健康备注需由顾问或接待核实后才会标记为「已核实」。</text>
+            </view>
+
+            <view class="seed-card" wx:if="{{!profile}}">
+                <text class="seed-title">想先看看完整效果？</text>
+                <text class="seed-desc">载入一份体验档案：一段牙齿修补与冠部修复计划、两次到店记录、一条到店提醒。</text>
+                <button class="btn-ghost" bindtap="seedDemo" loading="{{seeding}}" disabled="{{seeding}}">载入体验档案</button>
+            </view>
+        </block>
+
+        <block wx:else>
+            <view class="section-head">
+                <text class="section-title">基本信息</text>
+                <text class="link" bindtap="startEdit">修改</text>
+            </view>
+            <view class="card info-card">
+                <view class="info-row">
+                    <text class="info-label">姓名</text>
+                    <text class="info-value">{{profile.name}}</text>
+                </view>
+                <view class="info-row">
+                    <text class="info-label">性别</text>
+                    <text class="info-value">{{profile.sex}}</text>
+                </view>
+                <view class="info-row">
+                    <text class="info-label">出生日期</text>
+                    <text class="info-value">{{birthText}}</text>
+                </view>
+                <view class="info-row">
+                    <text class="info-label">联系电话</text>
+                    <text class="info-value">{{profile.phone || '未填写'}}</text>
+                </view>
+                <view class="info-row">
+                    <text class="info-label">健康备注</text>
+                    <text class="info-value">{{profile.allergies || '未填写'}}</text>
+                </view>
+            </view>
+
+            <view class="allergy-note" wx:if="{{profile.allergies && !profile.allergy_reviewed}}">
+                <text class="allergy-title">健康备注待核实</text>
+                <text class="allergy-text">下次到店时工作人员会与你核对；核实前，请主动告知工作人员。</text>
+            </view>
+            <view class="allergy-note allergy-ok" wx:if="{{profile.allergies && profile.allergy_reviewed}}">
+                <text class="allergy-title">健康备注已核实</text>
+                <text class="allergy-text">到店时系统会提示工作人员复核；如健康备注有变化，请先修改档案。</text>
+            </view>
+
+            <view class="section-head">
+                <text class="section-title">我的服务</text>
+            </view>
+            <view class="card menu">
+                <view class="menu-row" bindtap="goPlan">
+                    <view class="flex1">
+                        <text class="menu-title">我的服务进度</text>
+                        <text class="menu-desc">阶段进度与下一步安排</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+                <view class="menu-row" bindtap="goVisits">
+                    <view class="flex1">
+                        <text class="menu-title">到店记录</text>
+                        <text class="menu-desc">服务项目、消费与注意事项</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+                <view class="menu-row" bindtap="goAppointments">
+                    <view class="flex1">
+                        <text class="menu-title">我的预约</text>
+                        <text class="menu-desc">待到店与历史预约</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+                <view class="menu-row" bindtap="callClinic">
+                    <view class="flex1">
+                        <text class="menu-title">联系门店</text>
+                        <text class="menu-desc">021-6288-3600</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+                <view class="menu-row" bindtap="about">
+                    <view class="flex1">
+                        <text class="menu-title">关于拾时记课程设计</text>
+                        <text class="menu-desc">会员端 1.0 · 静安 / 浦东</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+                <view class="menu-row last" bindtap="goPrivacy">
+                    <view class="flex1">
+                        <text class="menu-title">隐私政策</text>
+                        <text class="menu-desc">收集哪些信息、如何使用与如何删除</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+
+            <button class="btn-ghost logout" bindtap="logout">退出登录</button>
+        </block>
+    </block>
+</view>

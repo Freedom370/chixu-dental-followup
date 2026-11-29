@@ -1,0 +1,100 @@
+.login {
+    padding: 34rpx 30rpx 30rpx;
+    background: #ffffff;
+    border-radius: 28rpx;
+    box-shadow: 0 10rpx 30rpx rgba(28, 43, 40, 0.06);
+}
+
+.login-head {
+    margin-bottom: 10rpx;
+}
+
+.login-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #1c2b28;
+}
+
+.login-desc {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    line-height: 1.75;
+    color: #7e918c;
+}
+
+.field {
+    margin-top: 26rpx;
+}
+
+.field-label {
+    display: block;
+    font-size: 24rpx;
+    color: #7e918c;
+    margin-bottom: 10rpx;
+}
+
+.login-input {
+    height: 86rpx;
+    padding: 0 24rpx;
+    font-size: 28rpx;
+    color: #1c2b28;
+    background: #f4f8f6;
+    border-radius: 18rpx;
+}
+
+.login-placeholder {
+    color: #a8b7b2;
+}
+
+.login-row {
+    display: flex;
+    align-items: center;
+}
+
+.login-code {
+    flex: 1;
+}
+
+.login-send {
+    flex-shrink: 0;
+    margin-left: 18rpx;
+    padding: 0 24rpx;
+    height: 86rpx;
+    line-height: 86rpx;
+    font-size: 25rpx;
+    color: #1f7a6c;
+    background: #e8f3ef;
+    border-radius: 18rpx;
+}
+
+.login-send-disabled {
+    color: #a8b7b2;
+    background: #f1f5f3;
+}
+
+.login-button {
+    margin-top: 30rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 29rpx;
+    font-weight: 600;
+    color: #ffffff;
+    background: #1f8a7a;
+    border-radius: 999rpx;
+}
+
+.login-tip {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 23rpx;
+    color: #1a7a66;
+}
+
+.login-error {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 23rpx;
+    color: #b24a44;
+}

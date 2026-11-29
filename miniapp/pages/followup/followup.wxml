@@ -1,0 +1,78 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">到店提醒</text>
+        <text class="muted">到店提醒与服务回访集中在这里；反馈会直接进入顾问的待处理队列。</text>
+    </view>
+
+    <view class="follow-head" wx:if="{{!loading && !error}}">
+        <view class="follow-left">
+            <text class="follow-num">{{counts.open}}</text>
+            <text class="follow-label">项待跟进</text>
+        </view>
+        <text class="follow-hint">口头答应不算完成，只有实际到店才会归档</text>
+    </view>
+
+    <view class="tabs">
+        <view class="tab {{filter === 'open' ? 'tab-active' : ''}}" data-filter="open" bindtap="switchFilter">待跟进 {{counts.open}}</view>
+        <view class="tab {{filter === 'feedback' ? 'tab-active' : ''}}" data-filter="feedback" bindtap="switchFilter">已反馈 {{counts.feedback}}</view>
+        <view class="tab {{filter === 'done' ? 'tab-active' : ''}}" data-filter="done" bindtap="switchFilter">已完成 {{counts.done}}</view>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取回访任务…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:else>
+        <view class="empty" wx:if="{{visible.length === 0}}">
+            <text class="empty-title">这里暂时是空的</text>
+            <text class="muted">{{filter === 'open' ? '当前没有待跟进的到店或回访。' : '这个分类下还没有记录。'}}</text>
+            <button class="btn-primary empty-btn" wx:if="{{filter === 'open'}}" bindtap="goBooking">去预约到店</button>
+        </view>
+
+        <view class="card task" wx:for="{{visible}}" wx:key="id">
+            <view class="row between">
+                <text class="tag {{item.kind === 'recall' ? 'tag-blue' : 'tag-green'}}">{{item.kind_text}}</text>
+                <text class="due {{item.overdue ? 'due-red' : ''}}">{{item.due_text}}</text>
+            </view>
+            <text class="task-title">{{item.title}}</text>
+            <text class="task-guide" wx:if="{{item.guidance}}">{{item.guidance}}</text>
+
+            <view class="row between task-foot">
+                <text class="muted">{{item.doctor_name}} 顾问</text>
+                <view class="row task-actions">
+                    <text class="act act-ghost" bindtap="callClinic">联系门店</text>
+                    <text class="act act-main" wx:if="{{item.status === 'open'}}" data-id="{{item.id}}" bindtap="startFeedback">填写反馈</text>
+                </view>
+            </view>
+
+            <view class="feedback-box" wx:if="{{activeId == item.id}}">
+                <textarea
+                    class="textarea"
+                    placeholder="例如：这周使用正常，咬硬物时略有不适"
+                    placeholder-class="fb-ph"
+                    maxlength="200"
+                    value="{{feedbackText}}"
+                    bindinput="onFeedbackInput"
+                ></textarea>
+                <view class="row between fb-actions">
+                    <text class="muted tiny">提交后由顾问处理</text>
+                    <view class="row">
+                        <text class="act act-ghost" bindtap="cancelFeedback">取消</text>
+                        <text class="act act-main" bindtap="submitFeedback">提交反馈</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="feedback-done" wx:if="{{item.status === 'feedback'}}">
+                <text class="feedback-label">你的反馈</text>
+                <text class="feedback-text">{{item.feedback}}</text>
+                <text class="feedback-hint">已转给顾问，门店会在下次到店前处理。</text>
+            </view>
+        </view>
+
+        <view class="notice follow-note">回访电话可能显示为门店号码 021-6288-3600；如不方便接听，可直接在小程序里填写反馈。</view>
+    </block>
+</view>

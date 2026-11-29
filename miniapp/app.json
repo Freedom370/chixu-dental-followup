@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/login/login",
+    "pages/booking/booking",
+    "pages/appointments/appointments",
+    "pages/plan/plan",
+    "pages/visits/visits",
+    "pages/followup/followup",
+    "pages/profile/profile",
+    "pages/staff/home",
+    "pages/staff/patient",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "navigationBarTitleText": "拾时记课程设计",
+    "navigationBarBackgroundColor": "#f6f8f6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f8f6",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a9a96",
+    "selectedColor": "#1f8a7a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/booking/booking",
+        "text": "预约",
+        "iconPath": "assets/tab-calendar.png",
+        "selectedIconPath": "assets/tab-calendar-on.png"
+      },
+      {
+        "pagePath": "pages/followup/followup",
+        "text": "提醒",
+        "iconPath": "assets/tab-bell.png",
+        "selectedIconPath": "assets/tab-bell-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab-user.png",
+        "selectedIconPath": "assets/tab-user-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

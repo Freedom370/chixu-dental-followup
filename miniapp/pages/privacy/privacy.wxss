@@ -1,0 +1,40 @@
+.page-head {
+    padding: 8rpx 4rpx 24rpx;
+}
+
+.page-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    color: #163a34;
+    margin-bottom: 8rpx;
+}
+
+.block {
+    margin-bottom: 20rpx;
+}
+
+.block-title {
+    display: block;
+    font-size: 29rpx;
+    font-weight: 700;
+    color: #1c3f38;
+    margin-bottom: 14rpx;
+}
+
+.block-text {
+    display: block;
+    font-size: 25rpx;
+    line-height: 1.85;
+    color: #5f736d;
+    margin-top: 10rpx;
+}
+
+.privacy-foot {
+    margin-top: 34rpx;
+    text-align: center;
+    font-size: 21rpx;
+    color: #9fb0ab;
+    letter-spacing: 1rpx;
+}

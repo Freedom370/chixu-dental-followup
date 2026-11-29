@@ -1,0 +1,65 @@
+<view class="page">
+    <view class="page-head">
+        <text class="page-title">服务进度</text>
+        <text class="muted">阶段在确认服务后推进，完成情况以实际到店为准。</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">正在读取服务进度…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">加载失败</text>
+        <text class="muted">{{error}}</text>
+    </view>
+
+    <block wx:else>
+        <block wx:if="{{plan.total > 0}}">
+            <view class="plan-hero">
+                <text class="plan-kicker">护理计划</text>
+                <text class="plan-title">{{profile.plan_title}}</text>
+                <text class="plan-goal">{{profile.plan_goal}}</text>
+                <view class="plan-bar-row">
+                    <view class="progress plan-bar">
+                        <view class="progress-bar" style="width: {{plan.percent}}%"></view>
+                    </view>
+                    <text class="plan-num">{{plan.percent}}%</text>
+                </view>
+                <text class="plan-count">已完成 {{plan.done}} / {{plan.total}} 个阶段</text>
+            </view>
+
+            <view class="section-head">
+                <text class="section-title">阶段安排</text>
+                <text class="muted tiny">共 {{plan.total}} 步</text>
+            </view>
+
+            <view class="timeline">
+                <view class="step" wx:for="{{plan.list}}" wx:key="id">
+                    <view class="step-axis">
+                        <view class="step-dot step-dot-{{item.state}}">{{item.position}}</view>
+                        <view class="step-line" wx:if="{{index !== plan.list.length - 1}}"></view>
+                    </view>
+                    <view class="step-body card">
+                        <view class="row between">
+                            <text class="step-title">{{item.title}}</text>
+                            <text class="tag {{item.state === 'done' ? 'tag-green' : (item.state === 'current' ? 'tag-amber' : 'tag-grey')}}">{{item.stateText}}</text>
+                        </view>
+                        <view class="step-meta">
+                            <text class="step-meta-item">目标 {{item.target_text}}</text>
+                            <text class="step-meta-item">位置 {{item.tooth}}</text>
+                        </view>
+                        <text class="step-guide" wx:if="{{item.guidance}}">{{item.guidance}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="notice plan-note" wx:if="{{plan.percent < 100}}">
+                当前阶段完成后，顾问会为你安排下一步；如需提前预约，可直接选择时段。
+            </view>
+            <button class="btn-primary plan-btn" wx:if="{{plan.percent < 100}}" bindtap="goBooking">预约下一步</button>
+        </block>
+
+        <view class="card empty plan-empty" wx:else>
+            <text class="empty-title">还没有制定服务计划</text>
+            <text class="muted">顾问在首次到店后会把服务拆成阶段，每一步的目标时间与注意事项都会显示在这里。</text>
+            <button class="btn-primary empty-btn" bindtap="goBooking">先预约首次到店</button>
+        </view>
+    </block>
+</view>

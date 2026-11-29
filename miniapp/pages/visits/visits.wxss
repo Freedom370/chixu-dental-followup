@@ -1,0 +1,159 @@
+.page-head {
+    padding: 8rpx 4rpx 20rpx;
+}
+
+.page-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    color: #163a34;
+    margin-bottom: 8rpx;
+}
+
+.summary {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: #e8f3ef;
+    border-radius: 26rpx;
+    padding: 26rpx 30rpx;
+    margin-bottom: 26rpx;
+}
+
+.summary-num {
+    font-size: 52rpx;
+    font-weight: 700;
+    color: #145a52;
+    line-height: 1;
+}
+
+.summary-label {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 21rpx;
+    color: #7e918c;
+}
+
+.summary-right {
+    text-align: right;
+}
+
+.summary-money {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #145a52;
+}
+
+.visit {
+    margin-bottom: 20rpx;
+}
+
+.visit-date {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1c3f38;
+}
+
+.visit-week {
+    margin-left: 12rpx;
+    font-size: 23rpx;
+    color: #7e918c;
+}
+
+.visit-doctor {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #5f736d;
+}
+
+.visit-block {
+    margin-top: 14rpx;
+}
+
+.visit-label {
+    font-size: 21rpx;
+    color: #8aa89f;
+    margin-right: 10rpx;
+}
+
+.visit-text {
+    font-size: 24rpx;
+    line-height: 1.65;
+    color: #33544c;
+}
+
+.visit-toggle {
+    margin-top: 20rpx;
+    padding-top: 18rpx;
+    border-top: 1rpx solid #edf2ef;
+}
+
+.toggle-text {
+    font-size: 24rpx;
+    color: #1f8a7a;
+    font-weight: 600;
+}
+
+.toggle-arrow {
+    font-size: 26rpx;
+    color: #1f8a7a;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    padding: 14rpx 0;
+    border-bottom: 1rpx solid #f2f6f4;
+}
+
+.item-name {
+    display: block;
+    font-size: 25rpx;
+    color: #1c3f38;
+}
+
+.item-meta {
+    display: block;
+    margin-top: 2rpx;
+    font-size: 20rpx;
+    color: #93a6a1;
+}
+
+.item-amount {
+    font-size: 25rpx;
+    color: #33544c;
+}
+
+.total-row {
+    margin-top: 10rpx;
+}
+
+.guide {
+    margin-top: 18rpx;
+    background: #f7f4ec;
+    border-radius: 16rpx;
+    padding: 16rpx 20rpx;
+}
+
+.guide-label {
+    display: block;
+    font-size: 20rpx;
+    color: #a08048;
+    letter-spacing: 1rpx;
+}
+
+.guide-text {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 23rpx;
+    line-height: 1.7;
+    color: #6d5837;
+}
+
+.empty-btn {
+    margin-top: 28rpx;
+    width: 260rpx;
+}

@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "login-panel": "/components/login-panel/login-panel"
+  }
+}

@@ -1,0 +1,85 @@
+.page-head {
+    padding: 8rpx 4rpx 18rpx;
+}
+
+.page-title {
+    display: block;
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    color: #163a34;
+    margin-bottom: 8rpx;
+}
+
+.tabs {
+    display: flex;
+    background: #eaf1ee;
+    border-radius: 999rpx;
+    padding: 6rpx;
+    margin-bottom: 26rpx;
+}
+
+.tab {
+    flex: 1;
+    height: 66rpx;
+    line-height: 66rpx;
+    text-align: center;
+    border-radius: 999rpx;
+    font-size: 25rpx;
+    color: #6f837d;
+}
+
+.tab-active {
+    background: #ffffff;
+    color: #145a52;
+    font-weight: 700;
+    box-shadow: 0 4rpx 12rpx rgba(28, 43, 40, 0.06);
+}
+
+.appt {
+    margin-bottom: 20rpx;
+}
+
+.appt-date {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #1c3f38;
+}
+
+.appt-week {
+    margin-left: 14rpx;
+    font-size: 24rpx;
+    color: #7e918c;
+}
+
+.appt-doctor {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #1c3f38;
+}
+
+.appt-note {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 23rpx;
+    line-height: 1.6;
+    color: #7e918c;
+}
+
+.cancel {
+    margin-top: 20rpx;
+    width: 180rpx;
+}
+
+.empty-btn {
+    margin-top: 28rpx;
+    width: 260rpx;
+}
+
+.retry {
+    margin-top: 20rpx;
+}
+
+.foot-note {
+    margin-top: 30rpx;
+}

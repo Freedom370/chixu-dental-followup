@@ -1,0 +1,113 @@
+<view class="page">
+    <view class="loading" wx:if="{{loading}}">正在读取顾客信息…</view>
+    <view class="card empty" wx:elif="{{error}}">
+        <text class="empty-title">读取失败</text>
+        <text class="muted">{{error}}</text>
+        <button class="btn-ghost retry" bindtap="load">重试</button>
+    </view>
+
+    <block wx:else>
+        <view class="card patient-hero" wx:if="{{profile}}">
+            <view class="row between">
+                <view>
+                    <text class="patient-name">{{profile.name}}</text>
+                    <text class="patient-no">会员卡 {{profile.patient_no || '未分配'}} · {{profile.sex || '未填写'}}</text>
+                </view>
+                <view class="patient-ops">
+                    <text class="act act-main" wx:if="{{profile.phone}}" bindtap="callPatient">打电话</text>
+                </view>
+            </view>
+            <view class="patient-tags">
+                <text class="tag {{profile.allergy_reviewed ? 'tag-green' : 'tag-amber'}}">
+                    {{profile.allergy_reviewed ? '健康备注已核实' : '健康备注待核实'}}
+                </text>
+                <text class="tag tag-grey" wx:if="{{profile.birth_date}}">{{profile.birth_date}}</text>
+            </view>
+        </view>
+
+        <view class="allergy-bar" wx:if="{{profile && profile.allergies}}">
+            <text class="allergy-bar-label">健康备注</text>
+            <text class="allergy-bar-text">{{profile.allergies}}</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">服务进度</text>
+            <text class="muted tiny" wx:if="{{plan.total > 0}}">已完成 {{plan.done}} / {{plan.total}}</text>
+        </view>
+
+        <view class="card plan-card" wx:if="{{plan.total > 0}}">
+            <text class="plan-title">{{profile.plan_title}}</text>
+            <view class="progress plan-progress">
+                <view class="progress-bar" style="width: {{plan.percent}}%"></view>
+            </view>
+            <view class="stage-line" wx:for="{{plan.list}}" wx:key="id">
+                <view class="stage-dot stage-dot-{{item.state}}">{{item.position}}</view>
+                <view class="flex1 stage-body">
+                    <text class="stage-title">{{item.title}}</text>
+                    <text class="stage-meta">目标 {{item.target_text}} · {{item.tooth}} · {{item.stateText}}</text>
+                </view>
+            </view>
+            <button class="btn-primary plan-btn" wx:if="{{plan.percent < 100}}" loading="{{saving}}" disabled="{{saving}}" bindtap="advance">
+                完成当前阶段
+            </button>
+        </view>
+        <view class="card empty" wx:else>
+            <text class="empty-title">还没有制定服务计划</text>
+            <text class="muted">首次到店后可以把护理拆成阶段，顾客端就能看到进度。</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">到店记录</text>
+            <text class="muted tiny">{{visits.length}} 次</text>
+        </view>
+        <view class="card empty" wx:if="{{visits.length === 0}}">
+            <text class="muted">这位顾客还没有到店记录。</text>
+        </view>
+        <view class="card visit" wx:for="{{visits}}" wx:key="id">
+            <view class="row between">
+                <text class="visit-date">{{item.date_text}} {{item.week}}</text>
+                <text class="tiny {{item.settled ? 'settled' : 'unsettled'}}">{{item.settled ? '已结清' : '有欠费'}}</text>
+            </view>
+            <text class="visit-doctor">{{item.doctor}}</text>
+            <text class="visit-row" wx:if="{{item.diagnosis}}">备注：{{item.diagnosis}}</text>
+            <view class="visit-items">
+                <view class="visit-item" wx:for="{{item.items}}" wx:for-item="line" wx:key="id">
+                    <text class="visit-item-name">{{line.name}}<text class="visit-item-tooth" wx:if="{{line.tooth}}"> · {{line.tooth}}</text></text>
+                    <text class="visit-item-amount">×{{line.quantity}} {{line.amount_text}}</text>
+                </view>
+            </view>
+            <view class="row between visit-foot">
+                <text class="muted tiny">本次合计</text>
+                <text class="visit-total">{{item.total_text}}</text>
+            </view>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">回访</text>
+            <text class="muted tiny">{{tasks.length}} 项</text>
+        </view>
+        <view class="card empty" wx:if="{{tasks.length === 0}}">
+            <text class="muted">还没有回访任务，可以在下面一键安排。</text>
+        </view>
+        <view class="card task" wx:for="{{tasks}}" wx:key="id">
+            <view class="row between">
+                <text class="tag {{item.kind_text === '到店提醒' ? 'tag-blue' : 'tag-green'}}">{{item.kind_text}}</text>
+                <text class="muted tiny">{{item.status_text}} · {{item.due_text}}</text>
+            </view>
+            <text class="task-title">{{item.title}}</text>
+            <text class="task-guide" wx:if="{{item.feedback}}">顾客反馈：{{item.feedback}}</text>
+        </view>
+
+        <view class="section-head">
+            <text class="section-title">安排回访</text>
+            <text class="muted tiny">会立即出现在顾客端</text>
+        </view>
+        <view class="follow-actions">
+            <button class="btn-ghost follow-btn" data-days="3" loading="{{saving}}" disabled="{{saving}}" bindtap="addFollowup">3 天后回访</button>
+            <button class="btn-ghost follow-btn" data-days="7" loading="{{saving}}" disabled="{{saving}}" bindtap="addFollowup">7 天后到店</button>
+            <button class="btn-ghost follow-btn" data-days="30" loading="{{saving}}" disabled="{{saving}}" bindtap="addFollowup">30 天后回访</button>
+        </view>
+
+        <view class="notice staff-note">员工操作会直接写入顾客的云端档案，顾客端下次打开即可看到。</view>
+    </block>
+</view>
